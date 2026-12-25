@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Your Name's homepage, research, and selected work.">
+  <meta name="description" content="Your Name's homepage, experience, and selected work.">
+  <meta name="theme-color" content="#ffffff">
   <title>Your Name</title>
   <style>
-    :root { color-scheme: light; --text: #242424; --muted: #666; --line: #ddd; --link: #245b91; }
+    :root { color-scheme: light; --page: #fff; --text: #242424; --muted: #666; --line: #ddd; --soft-line: #eee; --link: #245b91; }
+    :root[data-theme="dark"] { color-scheme: dark; --page: #171717; --text: #e9e9e9; --muted: #aaa; --line: #3a3a3a; --soft-line: #303030; --link: #8ab9ee; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--text); background: #fff; font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; color: var(--text); background: var(--page); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background-color .15s, color .15s; }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     .page { width: min(1060px, calc(100% - 42px)); margin: 0 auto; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 58px; border-bottom: 1px solid var(--line); }
     .nav { display: flex; flex-wrap: wrap; gap: 21px; font-size: 13px; }
-    .nav a { color: #444; }
+    .nav a { color: var(--text); }
+    .theme-toggle { padding: 5px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--text); background: var(--page); font: inherit; font-size: 12px; cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--muted); }
     main { padding: 35px 0 54px; }
     h1 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
     .affiliation { margin: 3px 0 18px; color: var(--muted); }
@@ -24,21 +28,21 @@
     section { margin-top: 36px; scroll-margin-top: 20px; }
     h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.4; font-weight: 600; }
     .news { width: 100%; border-collapse: collapse; }
-    .news td { padding: 7px 12px 7px 0; vertical-align: top; border-bottom: 1px solid #eee; }
+    .news td { padding: 7px 12px 7px 0; vertical-align: top; border-bottom: 1px solid var(--soft-line); }
     .news tr:last-child td { border-bottom: 0; }
     .date { width: 125px; color: var(--muted); white-space: nowrap; }
-    .publication, .project { padding: 11px 0; border-bottom: 1px solid #eee; }
-    .publication:last-child, .project:last-child { border-bottom: 0; }
+    .experience, .project { padding: 11px 0; border-bottom: 1px solid var(--soft-line); }
+    .experience:last-child, .project:last-child { border-bottom: 0; }
     .title { font-weight: 600; }
     .details { color: var(--muted); font-size: 14px; }
-    .actions { margin-top: 3px; font-size: 13px; }
-    .actions a { margin-right: 12px; }
+    .experience p { margin: 5px 0 0; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 15px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .social { display: flex; gap: 16px; }
     @media (max-width: 600px) {
       .page { width: calc(100% - 30px); }
-      header { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 0; }
+      header { align-items: flex-start; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 0; }
       .nav { gap: 15px; }
+      .theme-toggle { align-self: flex-start; }
       main { padding-top: 28px; }
       h1 { font-size: 27px; }
       section { margin-top: 30px; }
@@ -54,23 +58,23 @@
     <header>
       <nav class="nav" aria-label="Main navigation">
         <a href="#about">about</a>
-        <a href="#publications">publications</a>
+        <a href="#experiences">experiences</a>
         <a href="#projects">projects</a>
-        <a href="#teaching">teaching</a>
         <a href="#contact">contact</a>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false">Dark mode</button>
     </header>
 
     <main>
       <section id="about" aria-labelledby="name">
         <h1 id="name">Your Name</h1>
         <p class="affiliation">[Your degree or role], [University or organization]</p>
-        <p class="bio">Hi, I’m [Your Name]. I’m a [your role] at [your university or organization]. My work focuses on [briefly describe your work, research, or interests]. I’m interested in building thoughtful, dependable technology and understanding how it can help people in real-world settings.</p>
-        <p>Broadly, I am interested in:</p>
+        <p class="bio">Hi, I’m [Your Name], a [your role] at [your university or organization]. I’m interested in technology, AI, and data science, especially using data and AI to create meaningful impact.</p>
+        <p>Outside of work, I enjoy:</p>
         <ul class="interests">
-          <li>[First area of interest]</li>
-          <li>[Second area of interest]</li>
-          <li>[Third area of interest]</li>
+          <li>Football (soccer) and sports</li>
+          <li>Painting</li>
+          <li>Collecting vinyl records</li>
         </ul>
       </section>
 
@@ -85,17 +89,22 @@
         </table>
       </section>
 
-      <section id="publications" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">selected publications</h2>
-        <article class="publication">
-          <div class="title">[Publication title]</div>
-          <div class="details">[Your Name], [Co-author names]. [Conference or journal], [Year].</div>
-          <div class="actions">[paper link] · [code link]</div>
+      <section id="experiences" aria-labelledby="experiences-heading">
+        <h2 id="experiences-heading">experiences</h2>
+        <article class="experience">
+          <div class="title">[Company name] — [Internship role]</div>
+          <div class="details">[Dates] · [Location or remote]</div>
+          <p>[A short description of your work and its impact.]</p>
         </article>
-        <article class="publication">
-          <div class="title">[Publication title]</div>
-          <div class="details">[Your Name], [Co-author names]. [Conference or journal], [Year].</div>
-          <div class="actions">[paper link] · [project link]</div>
+        <article class="experience">
+          <div class="title">[Company name] — [Internship role]</div>
+          <div class="details">[Dates] · [Location or remote]</div>
+          <p>[A short description of your work and its impact.]</p>
+        </article>
+        <article class="experience">
+          <div class="title">[Company name] — [Internship role]</div>
+          <div class="details">[Dates] · [Location or remote]</div>
+          <p>[A short description of your work and its impact.]</p>
         </article>
       </section>
 
@@ -111,11 +120,6 @@
         </article>
       </section>
 
-      <section id="teaching" aria-labelledby="teaching-heading">
-        <h2 id="teaching-heading">teaching</h2>
-        <p>[Add courses, mentoring, or teaching experience, or remove this section.]</p>
-      </section>
-
       <section id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">contact</h2>
         <p><a href="mailto:your@email.com">your@email.com</a> · <a href="https://github.com/yourusername">GitHub</a> · <a href="https://www.linkedin.com/in/yourusername">LinkedIn</a></p>
@@ -127,5 +131,25 @@
       <span>Built with GitHub Pages</span>
     </footer>
   </div>
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function setTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+      themeButton.setAttribute("aria-label", isDark ? "Enable light mode" : "Enable dark mode");
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#171717" : "#ffffff";
+      localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    }
+
+    setTheme(savedTheme || (systemPrefersDark ? "dark" : "light"));
+    themeButton.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+  </script>
 </body>
 </html>
