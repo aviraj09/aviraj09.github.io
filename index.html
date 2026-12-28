@@ -33,11 +33,11 @@
     .date { width: 125px; color: var(--muted); white-space: nowrap; }
     .experience, .project { padding: 11px 0; border-bottom: 1px solid var(--soft-line); }
     .experience:last-child, .project:last-child { border-bottom: 0; }
-    .title { font-weight: 600; }
+    .title { font-size: 16px; }
     .details { color: var(--muted); font-size: 14px; }
-    .experience p, .project p { margin: 5px 0 0; }
-    .experience ul, .project ul { margin: 8px 0; padding-left: 22px; }
-    .experience li, .project li { margin-top: 4px; }
+    .heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+    .experience p, .project p { margin: 5px 0 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 2px 14px; }
     .bio + .bio { margin-top: 12px; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 15px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .social { display: flex; gap: 16px; }
@@ -72,8 +72,13 @@
       <section id="about" aria-labelledby="name">
         <h1 id="name">Aviraj Singh</h1>
         <p class="affiliation">B.Tech. in Computer Engineering, Sardar Patel Institute of Technology, Mumbai</p>
-        <p class="bio">Hi, I’m Aviraj. I like working with data and AI, especially on problems where the result helps people. I did my B.Tech. in Computer Engineering at Sardar Patel Institute of Technology, Mumbai (CGPA 8.0/10).</p>
-        <p class="bio">I’ve done three internships. At Reliance in 2024, I built a portal for medical expense claims. At IIT Bombay in 2025, I worked on predicting anemia from photos of the eye. I joined Vera Solutions in October 2026, where I built an AI tool that processes loan documents.</p>
+        <p class="bio">I am a Computer Engineering B.Tech. from <a href="https://www.spit.ac.in">Sardar Patel Institute of Technology</a>, Mumbai (CGPA 8.0/10). I am currently a Data Science Intern at <a href="https://verasolutions.org">Vera Solutions</a>, where I built an AI engine that reads loan documents, parses the financials in code and keeps records that can be audited.</p>
+        <p class="bio">Before Vera, I was a Research Intern at <a href="https://www.iitb.ac.in">IIT Bombay</a> with the AI for Healthcare Research Lab, predicting anemia in pregnant women from photos of the eye. Earlier, I was a Software Development Intern at <a href="https://www.ril.com">Reliance Industries</a>, where I built a medical expense portal that took claims for over 1,000 employees online.</p>
+        <p>Broadly, I am interested in:</p>
+        <ul class="interests">
+          <li>Using data and AI to create meaningful impact.</li>
+          <li>Building AI systems that hold up on real data.</li>
+        </ul>
         <p>Outside of work, I enjoy:</p>
         <ul class="interests">
           <li>Football (soccer) and sports</li>
@@ -96,66 +101,33 @@
       <section id="experiences" aria-labelledby="experiences-heading">
         <h2 id="experiences-heading">experiences</h2>
         <article class="experience">
-          <div class="title">Data Science Intern, Vera Solutions</div>
-          <div class="details">October 2026 to present</div>
-          <p>I built a reusable AI tool for loan documents, plus API docs and a data integration demo.</p>
-          <ul>
-            <li><strong>Loan documents.</strong> Code parses the financials, and any model can handle the classification. The records go into PostgreSQL, where they can be audited. A Claude skill then creates files for each folder.</li>
-            <li><strong>Testing.</strong> I ran it on synthetic and real folders and fixed ingestion edge cases. I measured runtime and token costs with the Claude Analytics API and summarized them in an Excel dashboard.</li>
-            <li><strong>API docs.</strong> I wrote internal GraphQL docs, built a GraphiQL demo and reviewed the endpoint descriptions.</li>
-            <li><strong>Usage data demo.</strong> I connected Amp Impact usage data using Salesforce, OpenFn, MotherDuck and Superset. I fixed login, connector and access problems along the way.</li>
-            <li><strong>Result.</strong> The work met its acceptance criteria and supported a client demo. I documented it and handed it over.</li>
-          </ul>
-          <div class="details">PostgreSQL · Claude · GraphQL · Salesforce · OpenFn · MotherDuck · Superset</div>
+          <div class="heading"><span class="title">Data Science Intern, <a href="https://verasolutions.org">Vera Solutions</a></span><span class="details">Oct 2026 to present</span></div>
+          <p>I built a reusable engine for loan documents that combines code-based financial parsing with classification by any model. Audited PostgreSQL records feed a Claude skill that creates files for each folder. I tested it on synthetic and real folders and measured runtime and token costs. I also wrote GraphQL docs and built a usage data demo. The work supported a client demo and was documented for handover.</p>
+          <div class="details tags"><span>PostgreSQL</span><span>Claude</span><span>GraphQL</span><span>Salesforce</span><span>OpenFn</span><span>MotherDuck</span><span>Superset</span></div>
         </article>
         <article class="experience">
-          <div class="title">Research Intern, AI for Healthcare Research Lab, IIT Bombay</div>
-          <div class="details">January to July 2025</div>
-          <p>I worked on deep learning models that predict anemia in pregnant women from photos of the conjunctiva, taken during prenatal checks.</p>
-          <ul>
-            <li><strong>Data.</strong> I analyzed over 1,000 patient samples, picked features with mRMR and ran more than 50 Optuna tuning trials.</li>
-            <li><strong>Images.</strong> I built an automated pipeline to clean the images and crop the region we needed. It cut segmentation error by about 15%.</li>
-            <li><strong>Models.</strong> I tested attention-based CNNs (EfficientNetB0, ResNet50) and combined image features with clinical data.</li>
-            <li><strong>Result.</strong> MAE of 0.77 g/dL and R² of 0.60. At a 10 g/dL threshold, sensitivity was 92.8% and specificity 100%. I presented this to senior academics.</li>
-          </ul>
-          <div class="details">EfficientNetB0 · ResNet50 · Optuna · TensorBoard · Matplotlib</div>
+          <div class="heading"><span class="title">Research Intern, <a href="https://www.iitb.ac.in">IIT Bombay</a></span><span class="details">Jan 2025 to Jul 2025</span></div>
+          <p>I worked with over 1,000 patient samples to predict anemia from photos of the conjunctiva. I built an image pipeline that cut segmentation error by about 15%, then tested attention-based CNNs that combine images with clinical data. The work reached an MAE of 0.77 g/dL, with 92.8% sensitivity and 100% specificity at a 10 g/dL threshold.</p>
+          <div class="details tags"><span>EfficientNetB0</span><span>ResNet50</span><span>mRMR</span><span>Optuna</span><span>TensorBoard</span></div>
         </article>
         <article class="experience">
-          <div class="title">Software Development Intern, Group Manufacturing Services, Reliance Industries</div>
-          <div class="details">June to August 2024</div>
-          <p>I built a portal for employee medical expense claims. It replaced a process that relied heavily on Excel.</p>
-          <ul>
-            <li><strong>Claims.</strong> Employees file online, and the form checks their entries.</li>
-            <li><strong>Bill scanning.</strong> OCR reads scanned bills. The portal connects to hospital and HR databases, tracks claims live and automates approvals.</li>
-            <li><strong>Result.</strong> Claims went digital for over 1,000 employees, with fewer typing errors and faster turnaround.</li>
-          </ul>
-          <div class="details">Angular · Node.js · Express.js · SQL · OpenCV · Tesseract</div>
+          <div class="heading"><span class="title">Software Development Intern, <a href="https://www.ril.com">Reliance Industries</a></span><span class="details">Jun 2024 to Aug 2024</span></div>
+          <p>I built a full-stack portal in Group Manufacturing Services for employee medical claims, replacing a process that relied heavily on Excel. It reads scanned bills with OCR, connects to hospital and HR databases and tracks claims live. Over 1,000 employees had their claims digitized, with fewer typing errors and faster turnaround.</p>
+          <div class="details tags"><span>Angular</span><span>Node.js</span><span>Express.js</span><span>SQL</span><span>OpenCV</span><span>Tesseract</span></div>
         </article>
       </section>
 
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">projects</h2>
         <article class="project">
-          <div class="title">MedDiff-VQA</div>
-          <div class="details">August 2025</div>
-          <p>Answering questions by searching a large set of medical question and answer pairs.</p>
-          <ul>
-            <li><strong>Search.</strong> I searched 489k pairs using BM25 ranking and MedCAT concept extraction.</li>
-            <li><strong>Answers.</strong> An LLM reasons over the retrieved results (RAG).</li>
-            <li><strong>Evaluation.</strong> I scored answers with BLEU-4, ROUGE-L and Exact Match.</li>
-          </ul>
-          <div class="details">Python · BM25 · MedCAT · RAG</div>
+          <div class="heading"><span class="title">MedDiff-VQA</span><span class="details">Aug 2025</span></div>
+          <p>A retrieval pipeline over 489k question and answer pairs, combining BM25 ranking with MedCAT concept extraction. An LLM reasons over the retrieved results. Answers are scored with BLEU-4, ROUGE-L and Exact Match.</p>
+          <div class="details tags"><span>Python</span><span>RAG</span><span>BM25</span><span>MedCAT</span><span>NLP</span></div>
         </article>
         <article class="project">
-          <div class="title">Estate Pilot</div>
-          <div class="details">March 2025 · <a href="https://github.com/Anikett009/estatepilot">Code</a></div>
-          <p>A tool for exploring property data.</p>
-          <ul>
-            <li><strong>Recommendations.</strong> It ranks over 10,000 scraped listings by user engagement, using reinforcement learning.</li>
-            <li><strong>Scraping.</strong> Running requests concurrently cut collection time by about 70%.</li>
-            <li><strong>AI features.</strong> Revenue projections with Gemini, startup viability scores and SWOT, task extraction from email with GPT-4, document summaries in several languages and a market trend chatbot.</li>
-          </ul>
-          <div class="details">SQLite · Gemini · GPT-4 · httpx · selectolax</div>
+          <div class="heading"><span class="title"><a href="https://github.com/Anikett009/estatepilot">Estate Pilot</a></span><span class="details">Mar 2025</span></div>
+          <p>A property recommender over 10,000+ scraped listings that uses reinforcement learning to rank by user engagement. Concurrent scraping cut collection time by about 70%. It also projects revenue, scores startup viability, pulls tasks from email, summarizes documents in several languages and answers questions on market trends.</p>
+          <div class="details tags"><span>SQLite</span><span>Gemini</span><span>GPT-4</span><span>httpx</span><span>selectolax</span></div>
         </article>
       </section>
 
