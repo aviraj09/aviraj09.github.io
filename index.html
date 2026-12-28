@@ -24,7 +24,6 @@
     h1 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
     .affiliation { margin: 3px 0 18px; color: var(--muted); }
     .bio { max-width: 970px; margin: 0; }
-    .interests { margin: 10px 0 0; padding-left: 22px; }
     section { margin-top: 36px; scroll-margin-top: 20px; }
     h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.4; font-weight: 600; }
     .news { width: 100%; border-collapse: collapse; }
@@ -39,6 +38,7 @@
     .experience p, .project p { margin: 5px 0 6px; }
     .tags { display: flex; flex-wrap: wrap; gap: 2px 14px; }
     .bio + .bio { margin-top: 12px; }
+    .photo { display: block; width: min(280px, 100%); height: auto; margin: 0 0 20px; border-radius: 4px; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 15px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .social { display: flex; gap: 16px; }
     @media (max-width: 600px) {
@@ -72,19 +72,10 @@
       <section id="about" aria-labelledby="name">
         <h1 id="name">Aviraj Singh</h1>
         <p class="affiliation">B.Tech. in Computer Engineering, Sardar Patel Institute of Technology, Mumbai</p>
-        <p class="bio">I am a Computer Engineering B.Tech. from <a href="https://www.spit.ac.in">Sardar Patel Institute of Technology</a>, Mumbai (CGPA 8.0/10). I am currently a Data Science Intern at <a href="https://verasolutions.org">Vera Solutions</a>, where I built an AI engine that reads loan documents, parses the financials in code and keeps records that can be audited.</p>
-        <p class="bio">Before Vera, I was a Research Intern at <a href="https://www.iitb.ac.in">IIT Bombay</a> with the AI for Healthcare Research Lab, predicting anemia in pregnant women from photos of the eye. Earlier, I was a Software Development Intern at <a href="https://www.ril.com">Reliance Industries</a>, where I built a medical expense portal that took claims for over 1,000 employees online.</p>
-        <p>Broadly, I am interested in:</p>
-        <ul class="interests">
-          <li>Using data and AI to create meaningful impact.</li>
-          <li>Building AI systems that hold up on real data.</li>
-        </ul>
-        <p>Outside of work, I enjoy:</p>
-        <ul class="interests">
-          <li>Football (soccer) and sports</li>
-          <li>Painting</li>
-          <li>Collecting vinyl records</li>
-        </ul>
+        <img class="photo" src="profile.jpg" width="900" height="1200" alt="Aviraj Singh with the New York City skyline behind him">
+        <p class="bio">I am a Computer Engineering B.Tech. from <a href="https://www.spit.ac.in">Sardar Patel Institute of Technology</a>, Mumbai (CGPA 8.0/10). I am currently a Data Science Intern at <a href="https://verasolutions.org">Vera Solutions</a>, where I built an AI engine for loan documents. It parses the financials in code, classifies documents with whichever model you choose and keeps records that can be audited. Alongside that, I have written API documentation and built a demo that brings product usage data into one place.</p>
+        <p class="bio">Before Vera, I was a Research Intern at <a href="https://www.iitb.ac.in">IIT Bombay</a>, where <a href="https://www.kcdh.iitb.ac.in/people/faculty/kcdh-faculty#nirmal-punjabi">Prof. Nirmal Punjabi</a> was my project guide. I worked on predicting anemia in pregnant women from photos of the eye, which meant building the image pipeline as well as the models. Earlier, I was a Software Development Intern at <a href="https://www.ril.com">Reliance Industries</a>, where I built a portal that took medical expense claims for over 1,000 employees online.</p>
+        <p class="bio">Broadly, I am interested in using data and AI to create meaningful impact, and in building AI systems that hold up on real data. Outside of work, I enjoy football and other sports, painting and collecting vinyl records.</p>
       </section>
 
       <section id="news" aria-labelledby="news-heading">
@@ -102,17 +93,17 @@
         <h2 id="experiences-heading">experiences</h2>
         <article class="experience">
           <div class="heading"><span class="title">Data Science Intern, <a href="https://verasolutions.org">Vera Solutions</a></span><span class="details">Oct 2026 to present</span></div>
-          <p>I built a reusable engine for loan documents that combines code-based financial parsing with classification by any model. Audited PostgreSQL records feed a Claude skill that creates files for each folder. I tested it on synthetic and real folders and measured runtime and token costs. I also wrote GraphQL docs and built a usage data demo. The work supported a client demo and was documented for handover.</p>
+          <p>I built a reusable engine for loan documents that combines code-based financial parsing with classification by any model. Audited PostgreSQL records feed a Claude skill that creates files for each folder. I tested it on synthetic and real folders and measured runtime and token costs. I also wrote GraphQL docs and built a usage data demo. The work supported a client demo and was documented for handover. The testing also turned up ingestion edge cases, which I fixed, and I summarized the cost results in an Excel dashboard. For the demo, I worked through authentication, connector compatibility and access control issues.</p>
           <div class="details tags"><span>PostgreSQL</span><span>Claude</span><span>GraphQL</span><span>Salesforce</span><span>OpenFn</span><span>MotherDuck</span><span>Superset</span></div>
         </article>
         <article class="experience">
           <div class="heading"><span class="title">Research Intern, <a href="https://www.iitb.ac.in">IIT Bombay</a></span><span class="details">Jan 2025 to Jul 2025</span></div>
-          <p>I worked with over 1,000 patient samples to predict anemia from photos of the conjunctiva. I built an image pipeline that cut segmentation error by about 15%, then tested attention-based CNNs that combine images with clinical data. The work reached an MAE of 0.77 g/dL, with 92.8% sensitivity and 100% specificity at a 10 g/dL threshold.</p>
+          <p>Guided by <a href="https://www.kcdh.iitb.ac.in/people/faculty/kcdh-faculty#nirmal-punjabi">Prof. Nirmal Punjabi</a>, I worked with over 1,000 patient samples to predict anemia from photos of the conjunctiva. I built an image pipeline that cut segmentation error by about 15%, then tested attention-based CNNs that combine images with clinical data. The work reached an MAE of 0.77 g/dL, with 92.8% sensitivity and 100% specificity at a 10 g/dL threshold. Along the way I ran exploratory analysis and regression, selected features with mRMR and ran more than 50 Optuna trials. I presented the results to senior academics.</p>
           <div class="details tags"><span>EfficientNetB0</span><span>ResNet50</span><span>mRMR</span><span>Optuna</span><span>TensorBoard</span></div>
         </article>
         <article class="experience">
           <div class="heading"><span class="title">Software Development Intern, <a href="https://www.ril.com">Reliance Industries</a></span><span class="details">Jun 2024 to Aug 2024</span></div>
-          <p>I built a full-stack portal in Group Manufacturing Services for employee medical claims, replacing a process that relied heavily on Excel. It reads scanned bills with OCR, connects to hospital and HR databases and tracks claims live. Over 1,000 employees had their claims digitized, with fewer typing errors and faster turnaround.</p>
+          <p>I built a full-stack portal in Group Manufacturing Services for employee medical claims, replacing a process that relied heavily on Excel. It reads scanned bills with OCR, connects to hospital and HR databases and tracks claims live. Over 1,000 employees had their claims digitized, with fewer typing errors and faster turnaround. The online form validates each entry, and approvals are automated.</p>
           <div class="details tags"><span>Angular</span><span>Node.js</span><span>Express.js</span><span>SQL</span><span>OpenCV</span><span>Tesseract</span></div>
         </article>
       </section>
