@@ -13,59 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400..700&display=swap">
-  <style>
-    :root { color-scheme: light; --page: #eeeff2; --text: #1b1b20; --muted: #5b5b66; --line: #cbccd3; --soft-line: #dcdde2; --pink: #f4568c; --trim: #1b1b20; --face: #a6a8b2; }
-    :root[data-theme="dark"] { color-scheme: dark; --page: #1b1b20; --text: #ececf0; --muted: #a6a8b2; --line: #3d3d46; --soft-line: #2e2e35; --trim: #0c0c0f; }
-    * { box-sizing: border-box; }
-    body { margin: 0; color: var(--text); background: var(--page); font: 16px/1.65 "Elms Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background-color .15s, color .15s; }
-    a { color: inherit; text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 1.5px no-repeat; padding-bottom: 1px; transition: background-size .18s ease; }
-    a:hover { background-size: 100% 4px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 3px; }
-    .page { width: min(1060px, calc(100% - 42px)); margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .nav { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
-    /* The link is the fixed pink edge; the span is the gray face that moves on it. */
-    .buttons a { display: block; margin-top: 3px; padding: 0; border: 1.5px solid var(--trim); border-radius: 7px; background: var(--pink); transition: none; }
-    .buttons span { display: block; margin: 0 -1.5px; padding: 4px 12px; border: 1.5px solid var(--trim); border-radius: 7px; color: #0c0c0f; background: var(--face); font-weight: 600; line-height: 1.5; transform: translateY(-4px); transition: transform .1s ease-out; }
-    .buttons a:hover span { transform: translateY(-6px); }
-    .buttons a:active span { transform: translateY(-1px); }
-    .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 14px; }
-    .contact span { display: flex; align-items: center; gap: 8px; }
-    .contact svg { width: 17px; height: 17px; flex: none; fill: currentColor; }
-    .theme-toggle { padding: 5px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--text); background: var(--page); font: inherit; font-size: 12px; cursor: pointer; }
-    .theme-toggle:hover { border-color: var(--muted); }
-    main { padding: 35px 0 54px; }
-    h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
-    .bio { max-width: 970px; margin: 0; }
-    section { margin-top: 36px; scroll-margin-top: 20px; }
-    h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.4; font-weight: 600; }
-    .experience, .project { padding: 11px 0; border-bottom: 1px solid var(--soft-line); }
-    .experience:last-child, .project:last-child { border-bottom: 0; }
-    .title { font-size: 16px; }
-    .details { color: var(--muted); font-size: 14px; }
-    .heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
-    .experience p, .project p { margin: 5px 0 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 2px 14px; }
-    .bio + .bio { margin-top: 12px; }
-    #about { display: flow-root; }
-    .photo { float: right; width: 280px; height: auto; margin: 0 0 20px 32px; border-radius: 4px; }
-    main { animation: appear .35s ease-out; }
-    @keyframes appear { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 15px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 600px) {
-      .photo { float: none; display: block; width: min(280px, 100%); margin: 0 auto 20px; }
-      .page { width: calc(100% - 30px); }
-      header { align-items: flex-start; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 0; }
-      .nav { gap: 8px; justify-content: center; font-size: 13px; }
-      .nav span { padding: 4px 9px; }
-      .theme-toggle { align-self: center; }
-      main { padding-top: 28px; }
-      h1 { font-size: 27px; }
-      section { margin-top: 30px; }
-      footer { flex-direction: column; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
@@ -73,7 +21,7 @@
       <nav class="nav buttons" aria-label="Main navigation">
         <a href="#about"><span>about</span></a>
         <a href="#experiences"><span>experiences</span></a>
-        <a href="#projects"><span>projects</span></a>
+        <a href="projects.html"><span>projects</span></a>
         <a href="#contact"><span>contact</span></a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false">Dark mode</button>
@@ -109,26 +57,13 @@
         </article>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">projects</h2>
-        <article class="project">
-          <div class="heading"><span class="title">MedDiff-VQA</span><span class="details">Aug 2025</span></div>
-          <p>Radiologists read a chest X-ray against earlier scans, but most medical question-answering models see only one image at a time. For my final-year project, I worked on a system that answers questions about what changed between two scans. It feeds the difference between the X-rays to a BLIP vision-language model, then guides the answer with clinical concepts from similar past cases, found by running BM25 and MedCAT over 489k question and answer pairs. On the development set, this raised BLEU-4 from 0.39 to 0.45 and exact match from 0.8% to 10.1% over a single-image baseline.</p>
-          <div class="details tags"><span>Python</span><span>BLIP</span><span>MedCAT</span><span>BM25</span><span>RAG</span><span>MIMIC-Diff-VQA</span></div>
-        </article>
-        <article class="project">
-          <div class="heading"><span class="title"><a href="https://github.com/Anikett009/estatepilot">Estate Pilot</a></span><span class="details">Mar 2025</span></div>
-          <p>An AI real estate platform built under a 24-hour time crunch at a hackathon, finishing in the top 12 of 200 teams. An asynchronous scraper uses httpx to fetch listing pages concurrently and selectolax to pull structured data from the JSON embedded in each page, cutting collection time by about 70%. Recommendations come from a feedback loop: likes and dislikes are stored in SQLite and re-rank the listings for each city. Around this sits a Next.js app with Flask services, including a Gemini chatbot that uses recent conversations as context, a PDF and DOCX summarizer that translates its output, a GPT-4 agent that turns emails into Notion tasks, and schema-validated startup viability scores and revenue projections.</p>
-          <div class="details tags"><span>Next.js</span><span>Flask</span><span>SQLite</span><span>Gemini</span><span>GPT-4</span><span>httpx</span><span>selectolax</span></div>
-        </article>
-      </section>
-
       <section id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">contact</h2>
         <div class="contact buttons">
           <a href="mailto:aviraj0902@gmail.com"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.6l-11 7-11-7V5a1 1 0 0 1 1-1zM1 8v11a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V8l-11 7z"/></svg>aviraj0902@gmail.com</span></a>
           <a href="https://github.com/aviraj09"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</span></a>
           <a href="https://www.linkedin.com/in/avirajsingh01"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</span></a>
+          <a href="Aviraj-Singh-Resume.pdf" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 1h9l6 6v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm8 1.8V8h5.2zM7.500 11.500v1.800h9v-1.800zm0 4.200v1.800h9v-1.800z"/></svg>Resume</span></a>
         </div>
       </section>
     </main>
@@ -138,24 +73,7 @@
       <span>Built with GitHub Pages</span>
     </footer>
   </div>
-  <script>
-    const themeButton = document.getElementById("theme-toggle");
-    function setTheme(theme) {
-      const isDark = theme === "dark";
-      document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      themeButton.textContent = isDark ? "Light mode" : "Dark mode";
-      themeButton.setAttribute("aria-label", isDark ? "Enable light mode" : "Enable dark mode");
-      themeButton.setAttribute("aria-pressed", String(isDark));
-      document.querySelector('meta[name="theme-color"]').content = isDark ? "#1b1b20" : "#eeeff2";
-    }
-
-    setTheme(document.documentElement.dataset.theme);
-    themeButton.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      setTheme(next);
-      localStorage.setItem("portfolio-theme", next);
-    });
-  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
 

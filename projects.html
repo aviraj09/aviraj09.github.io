@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Aviraj Singh: tuberculosis detection from chest X-rays, MedDiff-VQA, which answers questions about changes between chest X-rays, and Estate Pilot, an AI real estate platform.">
+  <meta name="theme-color" content="#eeeff2">
+  <title>Projects | Aviraj Singh</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme")
+      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Elms+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav buttons" aria-label="Main navigation">
+        <a href="./#about"><span>about</span></a>
+        <a href="./#experiences"><span>experiences</span></a>
+        <a href="projects.html" aria-current="page"><span>projects</span></a>
+        <a href="./#contact"><span>contact</span></a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <main>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h1 id="projects-heading">Projects</h1>
+        <article class="project">
+          <div class="heading"><span class="title">Tuberculosis Detection from Chest X-rays</span><span class="details">Submitted to a journal</span></div>
+          <p>Models that detect tuberculosis often do well on the data they were trained on, then struggle with X-rays from other hospitals and scanners. I co-developed a two-stage framework that tackles this by making the model look only at the lungs. DeepLabV3+ first segments the lung fields, then a classifier sorts each X-ray as healthy, tuberculosis or another lung disease. We compared ConvNeXt, Swin Transformer and BEiT on a dataset of 23,509 X-rays combined from open-source collections. Segmentation raised ConvNeXt's accuracy from 88% to 97.6%, and the model reached 94% on a separate Indian dataset of 156 X-rays without any retraining. We used Grad-CAM to check that its predictions focused on the lungs, and a chest physician reviewed a sample of its errors. Our paper has been submitted to <a href="https://link.springer.com/journal/13755">Health Information Science and Systems</a>, a Springer journal.</p>
+          <div class="details tags"><span>PyTorch</span><span>DeepLabV3+</span><span>ConvNeXt</span><span>Swin Transformer</span><span>BEiT</span><span>Grad-CAM</span></div>
+        </article>
+        <article class="project">
+          <div class="heading"><span class="title">MedDiff-VQA</span><span class="details">Aug 2025</span></div>
+          <p>Radiologists read a chest X-ray against earlier scans, but most medical question-answering models see only one image at a time. For my final-year project, I worked on a system that answers questions about what changed between two scans. It feeds the difference between the X-rays to a BLIP vision-language model, then guides the answer with clinical concepts from similar past cases, found by running BM25 and MedCAT over 489k question and answer pairs. On the development set, this raised BLEU-4 from 0.39 to 0.45 and exact match from 0.8% to 10.1% over a single-image baseline.</p>
+          <div class="details tags"><span>Python</span><span>BLIP</span><span>MedCAT</span><span>BM25</span><span>RAG</span><span>MIMIC-Diff-VQA</span></div>
+        </article>
+        <article class="project">
+          <div class="heading"><span class="title"><a href="https://github.com/Anikett009/estatepilot">Estate Pilot</a></span><span class="details">Mar 2025</span></div>
+          <p>An AI real estate platform built under a 24-hour time crunch at a hackathon, finishing in the top 12 of 200 teams. An asynchronous scraper uses httpx to fetch listing pages concurrently and selectolax to pull structured data from the JSON embedded in each page, cutting collection time by about 70%. Recommendations come from a feedback loop: likes and dislikes are stored in SQLite and re-rank the listings for each city. Around this sits a Next.js app with Flask services, including a Gemini chatbot that uses recent conversations as context, a PDF and DOCX summarizer that translates its output, a GPT-4 agent that turns emails into Notion tasks, and schema-validated startup viability scores and revenue projections.</p>
+          <div class="details tags"><span>Next.js</span><span>Flask</span><span>SQLite</span><span>Gemini</span><span>GPT-4</span><span>httpx</span><span>selectolax</span></div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Aviraj Singh</span>
+      <span>Built with GitHub Pages</span>
+    </footer>
+  </div>
+  <script src="theme.js"></script>
+</body>
+</html>
+
